@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kỳ Đạo — Trang học cờ vua trực quan: luyện thế cờ chiến thuật, thư viện khai cuộc từng nước đi, lịch sử năm ra đời cờ vua và sự thật thú vị.">
+  <title>Kỳ Đạo — Học viện & Trắc nghiệm Cờ Vua</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Sticky Responsive Navbar (Bootstrap 5) -->
+  <nav class="navbar navbar-expand-lg site-navbar sticky-top">
+    <div class="container">
+      <a class="brand-mark" href="index.html">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 22H5v-2h14v2M17 10c0-2.06-1.25-3.83-3.03-4.59A3 3 0 1 0 10.03 5.41C8.25 6.17 7 7.94 7 10c0 1.48.64 2.81 1.66 3.73L7 19h10l-1.66-5.27A4.98 4.98 0 0 0 17 10Z"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-title">KỲ ĐẠO</span>
+          <span class="brand-sub">Học viện Cờ Vua</span>
+        </span>
+      </a>
+
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Mở menu điều hướng">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1 mt-2 mt-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#quiz-section">Trắc nghiệm & Thế cờ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#openings-section">Khai cuộc</a></li>
+          <li class="nav-item"><a class="nav-link" href="#history-section">Lịch sử</a></li>
+          <li class="nav-item"><a class="nav-link" href="#facts-section">Sự thật thú vị</a></li>
+          <li class="nav-item"><a class="nav-link" href="#gm-section">Đại kiện tướng</a></li>
+        </ul>
+
+        <!-- Auth Slot populated by js/auth.js -->
+        <div id="navAuthSlot"></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero-section">
+    <div class="container">
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class="col-12 col-lg-6">
+          <span class="eyebrow mb-3">Tạp chí & Luyện tập Cờ Vua</span>
+          <h1 class="display-5 fw-bold mb-3">
+            Hiểu sâu từng thế cờ, thuộc lòng khai cuộc và 1.500 năm lịch sử cờ vua.
+          </h1>
+          <p class="lead text-secondary fs-6 mb-4">
+            Từ bàn cờ cổ <strong>Chaturanga</strong> thế kỷ VI tại Ấn Độ đến những đòn chiến thuật sắc bén thời hiện đại. Luyện 20 câu hỏi có bàn cờ minh họa trực quan, xem từng nước khai cuộc và lưu tiến độ học tập ngay trên trình duyệt.
+          </p>
+
+          <div class="d-flex flex-wrap gap-2 mb-4">
+            <a href="#quiz-section" class="btn btn-forest px-4 py-2">
+              <i class="bi bi-play-fill me-1"></i>Bắt đầu làm trắc nghiệm
+            </a>
+            <a href="#openings-section" class="btn btn-outline-forest px-4 py-2">
+              Xem thư viện khai cuộc
+            </a>
+          </div>
+
+          <div class="hero-stat-strip">
+            <div class="row g-3 text-start">
+              <div class="col-4">
+                <div class="hero-stat-num">~550</div>
+                <div class="hero-stat-label">Năm ra đời (SCN)</div>
+              </div>
+              <div class="col-4">
+                <div class="hero-stat-num">20 câu</div>
+                <div class="hero-stat-label">Thế cờ & Tri thức</div>
+              </div>
+              <div class="col-4">
+                <div class="hero-stat-num">10<sup>120</sup></div>
+                <div class="hero-stat-label">Số ván cờ Shannon</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Hero Chessboard -->
+        <div class="col-12 col-lg-6">
+          <div class="editorial-card p-3 p-md-4">
+            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+              <div>
+                <span class="tag-eco me-2" id="heroBoardEco">C50</span>
+                <span class="fw-semibold small" id="heroBoardTitle">Khai cuộc Ý — Từng nước đi</span>
+              </div>
+              <button type="button" class="btn btn-paper btn-sm py-1 px-2" id="heroFlipBtn" title="Xoay góc nhìn bàn cờ">
+                <i class="bi bi-arrow-repeat me-1"></i>Xoay bàn
+              </button>
+            </div>
+
+            <div class="board-frame">
+              <div id="heroChessBoard"></div>
+              <div class="board-caption">
+                <span class="font-mono" id="heroMoveLabel">Bàn cờ ban đầu</span>
+                <span id="heroStepCounter">0 / 6</span>
+              </div>
+            </div>
+
+            <p class="small text-secondary mt-3 mb-3" id="heroMoveNote" style="min-height: 2.7rem;"></p>
+
+            <div class="d-flex justify-content-between align-items-center gap-2">
+              <div class="btn-group" role="group" aria-label="Điều khiển nước đi">
+                <button type="button" class="btn btn-paper btn-sm px-3" id="heroPrevBtn">
+                  <i class="bi bi-chevron-left"></i> Lùi
+                </button>
+                <button type="button" class="btn btn-paper btn-sm px-3" id="heroResetBtn">
+                  Đầu ván
+                </button>
+                <button type="button" class="btn btn-forest btn-sm px-3" id="heroNextBtn">
+                  Nước tiếp <i class="bi bi-chevron-right"></i>
+                </button>
+              </div>
+              <a href="detail.html?id=italian-game" class="small fw-semibold text-decoration-none">
+                Chi tiết <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================================================================
+         SECTION 1: INTERACTIVE CHESS QUIZ & TACTICAL POSITIONS
+         ================================================================ -->
+    <section id="quiz-section" class="section-band">
+      <div class="container">
+        <div class="row align-items-end justify-content-between g-3 mb-4">
+          <div class="col-12 col-lg-7">
+            <span class="eyebrow mb-2">Kiểm tra kiến thức</span>
+            <h2 class="h1 fw-bold mb-2">Trắc nghiệm Thế cờ, Khai cuộc & Lịch sử</h2>
+            <p class="text-secondary mb-0">
+              Chọn chuyên mục bạn muốn thử sức. Mỗi câu thế cờ và khai cuộc đều đi kèm bàn cờ 8×8 trực quan cùng lời giải thích chi tiết ngay sau khi trả lời.
+            </p>
+          </div>
+          <div class="col-12 col-lg-5 text-lg-end">
+            <div class="d-inline-flex align-items-center gap-3 editorial-card px-3 py-2">
+              <div class="text-start">
+                <div class="text-muted" style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em;">Điểm phiên này</div>
+                <div class="fw-bold font-mono text-success" id="quizLiveScore">0 / 0</div>
+              </div>
+              <div class="vr"></div>
+              <div class="text-start">
+                <div class="text-muted" style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em;">Kỷ lục cá nhân</div>
+                <div class="fw-bold font-mono" id="quizBestScore">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="d-flex gap-2 flex-wrap filter-scroll mb-4" id="quizCategoryBar" role="tablist" aria-label="Chọn chủ đề câu hỏi">
+          <button type="button" class="filter-pill active" data-cat="all">Tất cả (20 câu)</button>
+          <button type="button" class="filter-pill" data-cat="tactics">Thế cờ & Chiến thuật (6)</button>
+          <button type="button" class="filter-pill" data-cat="openings">Khai cuộc (5)</button>
+          <button type="button" class="filter-pill" data-cat="history">Năm ra đời & Lịch sử (5)</button>
+          <button type="button" class="filter-pill" data-cat="facts">Sự thật thú vị (4)</button>
+        </div>
+
+        <!-- Quiz Card Container -->
+        <div class="editorial-card p-3 p-md-4 p-lg-5">
+          <!-- Progress Row -->
+          <div class="d-flex justify-content-between align-items-center mb-2 small">
+            <span class="fw-semibold text-secondary" id="quizProgressLabel">Câu 1 / 20</span>
+            <span class="tag-level" id="quizCategoryBadge">Thế cờ & Chiến thuật</span>
+          </div>
+          <div class="progress mb-4" style="height: 7px; background-color: var(--paper-muted);">
+            <div class="progress-bar" id="quizProgressBar" role="progressbar" style="width: 5%; background-color: var(--forest);" aria-valuenow="5" aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+
+          <!-- Active Question Stage -->
+          <div id="quizStage" class="row g-4 align-items-center">
+            <!-- Board Column (hidden automatically when question has no FEN) -->
+            <div class="col-12 col-lg-5" id="quizBoardCol">
+              <div class="board-frame">
+                <div id="quizChessBoard"></div>
+                <div class="board-caption">
+                  <span id="quizBoardCaption" class="small">Thế cờ minh họa</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Question & Options Column -->
+            <div class="col-12 col-lg-7" id="quizContentCol">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <span class="badge text-bg-light border text-secondary fw-semibold" id="quizDiffBadge">Cơ bản</span>
+              </div>
+              <h3 class="h4 fw-bold mb-4" id="quizQuestionText"></h3>
+
+              <div class="d-grid gap-2 mb-3" id="quizOptionsList"></div>
+
+              <!-- Explanation after answer -->
+              <div id="quizExplanationBox" class="quiz-explanation d-none mt-3 mb-3">
+                <div class="fw-bold small mb-1" id="quizFeedbackTitle"></div>
+                <p class="small mb-0 text-dark" id="quizExplanationText"></p>
+              </div>
+
+              <div class="d-flex justify-content-between align-items-center pt-2 flex-wrap gap-2">
+                <button type="button" class="btn btn-paper btn-sm" id="quizRestartBtn">
+                  <i class="bi bi-arrow-counterclockwise me-1"></i>Làm lại bộ này
+                </button>
+                <button type="button" class="btn btn-forest px-4 d-none" id="quizNextBtn">
+                  Câu tiếp theo <i class="bi bi-arrow-right ms-1"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quiz Summary Stage -->
+          <div id="quizSummaryStage" class="d-none text-center py-4">
+            <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3" style="width: 68px; height: 68px; background-color: var(--forest-soft); color: var(--forest);">
+              <i class="bi bi-award fs-2"></i>
+            </div>
+            <span class="eyebrow justify-content-center mb-2">Hoàn thành bài kiểm tra</span>
+            <h3 class="display-6 fw-bold mb-2" id="summaryScoreHeading">0 / 20</h3>
+            <p class="fw-semibold text-success mb-2" id="summaryRankBadge"></p>
+            <p class="text-secondary small mx-auto mb-4" style="max-width: 520px;" id="summaryAdvice"></p>
+
+            <div class="d-flex justify-content-center flex-wrap gap-2">
+              <button type="button" class="btn btn-forest px-4" id="summaryRetryBtn">
+                <i class="bi bi-arrow-repeat me-1"></i>Thử lại để phá kỷ lục
+              </button>
+              <a href="signup.html" class="btn btn-outline-forest px-4 d-none" id="summaryLoginCta">
+                Đăng ký để lưu điểm
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 2: OPENINGS LIBRARY (SEARCH + FILTER + DETAIL.HTML?ID=)
+         ================================================================ -->
+    <section id="openings-section" class="section-band section-band-muted">
+      <div class="container">
+        <div class="row align-items-end g-3 mb-4">
+          <div class="col-12 col-lg-6">
+            <span class="eyebrow mb-2">Hệ thống khai cuộc</span>
+            <h2 class="h1 fw-bold mb-2">6 Khai cuộc nền tảng mọi kỳ thủ cần biết</h2>
+            <p class="text-secondary mb-0">
+              Tìm kiếm theo tên hoặc mã ECO, lọc theo quân cầm và bấm vào từng thẻ để mở trang phân tích chi tiết từng nước đi.
+            </p>
+          </div>
+          <div class="col-12 col-lg-6">
+            <div class="row g-2">
+              <div class="col-12 col-sm-6">
+                <div class="input-group">
+                  <span class="input-group-text bg-white border-end-0 text-secondary">
+                    <i class="bi bi-search"></i>
+                  </span>
+                  <input type="search" id="openingSearch" class="form-control border-start-0" placeholder="Tìm Sicilia, Ý, C50...">
+                </div>
+              </div>
+              <div class="col-6 col-sm-3">
+                <select id="openingSideFilter" class="form-select" aria-label="Lọc theo bên cầm quân">
+                  <option value="all">Cả 2 bên</option>
+                  <option value="Trắng">Quân Trắng</option>
+                  <option value="Đen">Quân Đen</option>
+                </select>
+              </div>
+              <div class="col-6 col-sm-3">
+                <select id="openingLevelFilter" class="form-select" aria-label="Lọc theo cấp độ">
+                  <option value="all">Mọi cấp</option>
+                  <option value="Cơ bản">Cơ bản</option>
+                  <option value="Trung cấp">Trung cấp</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="openingsGrid" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4"></div>
+        <div id="openingsEmpty" class="text-center py-5 d-none">
+          <p class="text-secondary mb-2">Không tìm thấy khai cuộc phù hợp với bộ lọc hiện tại.</p>
+          <button type="button" class="btn btn-outline-forest btn-sm" id="resetOpeningFilterBtn">Xóa bộ lọc</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 3: ORIGINS & HISTORICAL TIMELINE
+         ================================================================ -->
+    <section id="history-section" class="section-band">
+      <div class="container">
+        <div class="row g-4 g-lg-5">
+          <!-- Left Sticky Archival Box + FAQ Accordion -->
+          <div class="col-12 col-lg-5">
+            <span class="eyebrow mb-2">Nguồn gốc & Niên biểu</span>
+            <h2 class="h1 fw-bold mb-3">Cờ vua ra đời năm nào và tiến hóa ra sao?</h2>
+            <p class="text-secondary mb-4">
+              Cờ vua không có một "ngày sinh" cố định mà kết tinh suốt hơn 1.500 năm giao thoa văn hóa giữa Ấn Độ, Ba Tư và châu Âu.
+            </p>
+
+            <div class="editorial-card p-4 mb-4">
+              <div class="d-flex align-items-baseline gap-3 mb-2">
+                <span class="fact-number">~550–600</span>
+                <span class="fw-semibold text-uppercase small text-secondary">Sau Công Nguyên</span>
+              </div>
+              <p class="small text-dark mb-0">
+                Mốc ra đời sớm nhất được giới sử học đồng thuận là trò chơi <strong>Chaturanga</strong> ở miền Bắc Ấn Độ dưới triều đại Gupta — mô phỏng 4 binh chủng quân đội cổ đại trên bàn cờ 8×8.
+              </p>
+            </div>
+
+            <!-- Bootstrap 5 Accordion for Quick Historical Questions -->
+            <div class="accordion" id="historyFaqAccordion">
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true">
+                    Quân Hậu trở nên mạnh nhất từ bao giờ?
+                  </button>
+                </h3>
+                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#historyFaqAccordion">
+                  <div class="accordion-body small text-secondary">
+                    Khoảng <strong>1475–1495</strong> tại Tây Ban Nha và Ý. Trước đó, quân này có tên là <em>Ferz</em> (Cố vấn) và chỉ được đi đúng 1 ô chéo mỗi lượt.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false">
+                    Vì sao Ngày Cờ vua Thế giới là 20/7?
+                  </button>
+                </h3>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#historyFaqAccordion">
+                  <div class="accordion-body small text-secondary">
+                    Đó là ngày thành lập Liên đoàn Cờ vua Thế giới (<strong>FIDE</strong>) tại Paris vào ngày <strong>20/07/1924</strong>. Năm 2019, Đại hội đồng Liên Hợp Quốc chính thức công nhận ngày lễ này.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false">
+                    Bộ quân cờ tiêu chuẩn hiện nay tên là gì?
+                  </button>
+                </h3>
+                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#historyFaqAccordion">
+                  <div class="accordion-body small text-secondary">
+                    Bộ quân <strong>Staunton</strong> (thiết kế bởi Nathaniel Cooke, ra mắt năm 1849 tại London và được đại kiện tướng Howard Staunton bảo trợ). Đến nay FIDE vẫn quy định mọi giải quốc tế phải dùng chuẩn hình dáng này.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: 8-Milestone Timeline -->
+          <div class="col-12 col-lg-7">
+            <div class="editorial-card p-4 p-md-5">
+              <div class="timeline-list" id="historyTimeline"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 4: VERIFIED CHESS FACTS
+         ================================================================ -->
+    <section id="facts-section" class="section-band section-band-muted">
+      <div class="container">
+        <div class="row align-items-end justify-content-between g-3 mb-4">
+          <div class="col-12 col-lg-7">
+            <span class="eyebrow mb-2">Hồ sơ kỳ thú</span>
+            <h2 class="h1 fw-bold mb-2">8 Sự thật kiểm chứng về Cờ vua</h2>
+            <p class="text-secondary mb-0">
+              Những con số, kỷ lục và giai thoại có thật đã làm nên sức hút bền bỉ của môn thể thao trí tuệ này. Bấm biểu tượng đánh dấu để lưu vào tủ kiến thức cá nhân.
+            </p>
+          </div>
+        </div>
+
+        <div id="factsGrid" class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 5: GRANDMASTER LIVE SPOTLIGHT (CHESS.COM PUBLIC 0-KEY API)
+         ================================================================ -->
+    <section id="gm-section" class="section-band">
+      <div class="container">
+        <div class="row align-items-end justify-content-between g-3 mb-4">
+          <div class="col-12 col-lg-8">
+            <span class="eyebrow mb-2">Dữ liệu thực tế từ Public API (JSA)</span>
+            <h2 class="h1 fw-bold mb-2">Góc Đại kiện tướng Thế giới & Việt Nam</h2>
+            <p class="text-secondary mb-0">
+              Tự động gọi <strong>Chess.com Public API</strong> (không cần API key) bằng <code class="text-dark">fetch()</code> &amp; <code class="text-dark">async/await</code> để cập nhật hệ số Blitz và Rapid trực tuyến, kèm cơ chế dự phòng khi ngoại tuyến.
+            </p>
+          </div>
+          <div class="col-12 col-lg-4 text-lg-end">
+            <button type="button" class="btn btn-outline-forest btn-sm px-3" id="refreshGmBtn">
+              <i class="bi bi-arrow-clockwise me-1"></i>Cập nhật từ Chess.com
+            </button>
+          </div>
+        </div>
+
+        <div id="gmStatusBanner" class="small text-secondary mb-3"></div>
+        <div id="gmGrid" class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 6: SAVED BOOKMARKS (LOCALSTORAGE)
+         ================================================================ -->
+    <section id="saved-section" class="section-band section-band-muted">
+      <div class="container">
+        <div class="editorial-card p-4 p-md-5">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <div>
+              <span class="eyebrow mb-1">Tủ kiến thức cá nhân</span>
+              <h2 class="h3 fw-bold mb-0">Mục bạn đã lưu trên trình duyệt</h2>
+            </div>
+            <span class="badge text-bg-light border text-dark font-mono" id="savedCountBadge">0 mục</span>
+          </div>
+          <div id="savedContentArea"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom" style="border-color: rgba(255,255,255,0.12) !important;">
+        <div class="col-12 col-lg-5">
+          <div class="font-serif fs-4 fw-bold text-white mb-2">KỲ ĐẠO</div>
+          <p class="small mb-3" style="color: #bdb5a6;">
+            Sản phẩm học tập và tra cứu Cờ Vua xây dựng theo chuẩn giáo trình MindX Web Developer Advance (JSA): Bootstrap 5 Responsive, CSS Grid 8×8, JavaScript ES6, Public API 0-Key và lưu trữ LocalStorage.
+          </p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="fw-semibold text-white small mb-2 text-uppercase" style="letter-spacing: 0.08em;">Chuyên mục</div>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><a href="#quiz-section">Trắc nghiệm & Thế cờ</a></li>
+            <li><a href="#openings-section">Thư viện Khai cuộc</a></li>
+            <li><a href="#history-section">Lịch sử & Năm ra đời</a></li>
+            <li><a href="#facts-section">Sự thật thú vị</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-4">
+          <div class="fw-semibold text-white small mb-2 text-uppercase" style="letter-spacing: 0.08em;">Tài khoản & Triển khai</div>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><a href="login.html">Đăng nhập (LocalStorage)</a></li>
+            <li><a href="signup.html">Đăng ký thành viên mới</a></li>
+            <li><a href="detail.html?id=italian-game">Trang phân tích Khai cuộc</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-3 d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small" style="color: #9c9486;">
+        <span>© 2026 Kỳ Đạo — Dự án Cờ Vua JSA.</span>
+        <span>Sẵn sàng triển khai trực tiếp trên Vercel.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/chess-data.js"></script>
+  <script src="js/board.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
